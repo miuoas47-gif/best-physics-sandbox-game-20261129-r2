@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Momentum Yard — Physics Sandbox</title>
+<meta name="description" content="Momentum Yard: a polished physics sandbox. Stack, fling, explode and topple — gravity, collisions, dominoes, bridges and chaos, all in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="logo" aria-hidden="true">🎢</div>
+    <div>
+      <h1>Momentum Yard <small>· physics sandbox</small></h1>
+      <p class="tagline">Stack it. Fling it. Blow it up. Real gravity, real collisions, zero mercy.</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="stat"><b id="stat-bodies">0</b><span>bodies</span></div>
+    <div class="stat"><b id="stat-fps">60</b><span>fps</span></div>
+    <div class="stat"><b id="stat-hits">0</b><span>impacts</span></div>
+    <div class="stat"><b id="stat-chaos">0</b><span>chaos</span></div>
+  </header>
+  <main>
+    <div id="stage-wrap">
+      <canvas id="stage" width="1280" height="800"></canvas>
+      <div id="toast" role="status"></div>
+      <div id="hint"><b>Drag</b> any body to grab &amp; fling it · <b>Click</b> to spawn with the selected tool · <b>Space</b> pause · <b>G</b> flip gravity · <b>1–9</b> tools</div>
+    </div>
+    <aside>
+      <section>
+        <h2>Tools</h2>
+        <div class="tool-grid" id="tools"></div>
+      </section>
+      <section>
+        <h2>Material</h2>
+        <div class="material-row" id="materials"></div>
+      </section>
+      <section>
+        <h2>Physics</h2>
+        <label class="row">Gravity <output id="grav-out">1.00×</output>
+          <input type="range" id="gravity" min="0" max="2" step="0.05" value="1"></label>
+        <label class="row">Time scale <output id="time-out">1.00×</output>
+          <input type="range" id="timescale" min="0.1" max="2" step="0.05" value="1"></label>
+        <label class="row">Bounciness <output id="bounce-out">1.00×</output>
+          <input type="range" id="bounce" min="0" max="1.5" step="0.05" value="1"></label>
+        <div class="btn-row">
+          <button class="btn" id="btn-gravity">⇅ Flip gravity</button>
+          <button class="btn" id="btn-zerog">🛰 Zero-G</button>
+        </div>
+        <div class="btn-row" style="margin-top:8px">
+          <button class="btn" id="btn-pause">⏸ Pause</button>
+          <button class="btn" id="btn-step">⏭ Step</button>
+        </div>
+      </section>
+      <section>
+        <h2>Scenes</h2>
+        <div class="scene-list" id="scenes"></div>
+      </section>
+      <section>
+        <h2>Actions</h2>
+        <div class="btn-row">
+          <button class="btn go" id="btn-rain">🌧 Rain bodies</button>
+          <button class="btn" id="btn-undo">↩ Undo</button>
+        </div>
+        <div class="btn-row" style="margin-top:8px">
+          <button class="btn" id="btn-shake">💥 Shake!</button>
+          <button class="btn warn" id="btn-clear">🗑 Clear</button>
+        </div>
+      </section>
+      <section>
+        <h2>Options</h2>
+        <label class="toggle">Sound effects <input type="checkbox" id="opt-sound" checked></label>
+        <label class="toggle">Trails <input type="checkbox" id="opt-trails" checked></label>
+        <label class="toggle">Show velocity <input type="checkbox" id="opt-vel"></label>
+        <label class="toggle">Slow-mo on big hits <input type="checkbox" id="opt-slowmo" checked></label>
+      </section>
+      <section>
+        <h2>Keys</h2>
+        <div class="kbd-help">
+          <kbd>1</kbd>–<kbd>9</kbd> tools · <kbd>Space</kbd> pause<br>
+          <kbd>G</kbd> flip gravity · <kbd>C</kbd> clear · <kbd>Z</kbd> undo<br>
+          <kbd>R</kbd> rebuild scene · <kbd>B</kbd> blast · <kbd>H</kbd> help
+        </div>
+      </section>
+    </aside>
+  </main>
+  <footer>
+    <span>Score <b id="foot-score">0</b> — earned by toppling, stacking and big impacts.</span>
+    <span>Best stack <b id="foot-stack">0</b> bodies high.</span>
+    <span id="foot-scene">Scene: Tower Stack</span>
+    <span style="margin-left:auto">Momentum Yard v2 · built for make.fun</span>
+  </footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
